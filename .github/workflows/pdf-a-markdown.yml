@@ -1,6 +1,7 @@
 name: Convertir PDF a Markdown para IA
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - '**.pdf'
@@ -15,7 +16,7 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Instalar MarkItDown (de Microsoft)
+      - name: Instalar MarkItDown
         run: pip install "markitdown[pdf]"
 
       - name: Convertir PDFs a .md
@@ -30,7 +31,7 @@ jobs:
       - name: Guardar los .md en el repositorio
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
-          git add "*.md"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          find . -name "*.md" -exec git add {} +
           git diff --quiet && git diff --staged --quiet || git commit -m "Auto: PDF convertido a Markdown para IA"
           git push
